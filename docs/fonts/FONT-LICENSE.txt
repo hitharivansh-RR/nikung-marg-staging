@@ -1,0 +1,7 @@
+Poppins, by Indian Type Foundry (Jonny Pinhorn and Ninad Kale).
+Licensed under the SIL Open Font License, Version 1.1:
+https://openfontlicense.org
+
+These files are a subset of the original fonts (Latin and Devanagari),
+converted to WOFF for the web. The license allows free use, embedding and
+redistribution with this notice.
