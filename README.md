@@ -67,3 +67,7 @@ The free plan allows 500 MB. When a task has ended, the head admin opens **Progr
 portal, picks the task, and uses **Archive this task**: it downloads everything about the task
 (progress, every entry, and the activity log for its dates) as a Markdown file or a web page, then
 removes it from the database. The meter at the top of Progress shows the size.
+
+© 2026. All rights reserved.
+
+No license is granted to copy, modify, distribute, or otherwise use this work without prior written permission.
