@@ -290,5 +290,20 @@
     return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
   }
 
-  window.UI = { esc, $, $all, istParts, prettyDate, toast, confirmModal, pinBoxes, viewPicture, hero, arch, ring, icon };
+  // Reload (sign-out, ended session) so the next sign-in runs the newest
+  // version; a message survives the reload once, via this tab's storage.
+  function reloadWithNotice(message, kind) {
+    try { sessionStorage.setItem('nikunj_notice', JSON.stringify({ message, kind })); } catch (e) {}
+    location.reload();
+  }
+  function showPendingNotice() {
+    try {
+      const n = JSON.parse(sessionStorage.getItem('nikunj_notice'));
+      sessionStorage.removeItem('nikunj_notice');
+      if (n) toast(n.message, n.kind);
+    } catch (e) {}
+  }
+
+  window.UI = { esc, $, $all, istParts, prettyDate, toast, confirmModal, pinBoxes, viewPicture, hero, arch, ring, icon,
+                reloadWithNotice, showPendingNotice };
 })();
