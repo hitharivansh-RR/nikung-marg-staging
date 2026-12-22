@@ -994,3 +994,9 @@ body[data-mode="light"] .modal, body[data-mode="light"] .drawer, body[data-mode=
 .archive-card #ar-files .btn { flex: 1; }
 body[data-mode="light"] .storage-bar { background: rgba(42, 36, 24, 0.1); }
 .archive-card .ar-status:empty, .archive-card .field-error:empty { display: none; }
+
+/* Admin footer version label; sits inside the screen's bottom padding. */
+.app-version {
+  text-align: center; font-size: 0.7rem; letter-spacing: 0.06em;
+  color: var(--text-faint); margin-top: -64px; padding: 0 0 calc(18px + env(safe-area-inset-bottom));
+}
