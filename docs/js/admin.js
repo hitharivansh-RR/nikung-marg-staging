@@ -52,7 +52,8 @@
     const res = await API.call(fn, Object.assign({ p_token: getToken() }, params || {}));
     if (res.code === 'not_admin') {
       setToken(null);
-      UI.reloadWithNotice('Please sign in as an admin again.', 'error');
+      toast('Please sign in as an admin again.', 'error');
+      showSignIn();
     }
     return res;
   }
@@ -64,7 +65,7 @@
   // (signed in only) on the right.
   let backFn = null;
   function chrome(signedIn, back) {
-    ['#admin-logout', '#bg-btn', '#view-btn', '#app-version'].forEach((id) => $(id).classList.toggle('hidden', !signedIn));
+    ['#admin-logout', '#bg-btn', '#view-btn'].forEach((id) => $(id).classList.toggle('hidden', !signedIn));
     backFn = back || null;
     $('#back-btn').classList.toggle('hidden', !backFn);
     $('#brand').classList.toggle('hidden', !!backFn);
@@ -113,7 +114,6 @@
       setToken(res.data.token);
       state.adminPassword = null;
       state.me = res.data;
-      API.track('app_version', window.APP_VERSION, { portal: 'admin' });
       sessionStorage.setItem('nikunj_admin_me', JSON.stringify(res.data));
       showShell();
     });
@@ -1246,11 +1246,11 @@
   // SIGN OUT and start-up
   // ===================================================================
   $('#admin-logout').addEventListener('click', async () => {
-    API.flush(true);
+    API.flush();
     await API.call('sign_out', { p_token: getToken() });
     setToken(null);
     sessionStorage.removeItem('nikunj_admin_me');
-    location.reload();               // fresh page: sign-in, newest version
+    showSignIn();
   });
 
   // ===================================================================
@@ -1321,9 +1321,6 @@
   try { lastBg = localStorage.getItem(BG_KEY); } catch (e) { /* none */ }
   applyBg(lastBg || window.APP_CONFIG.DEFAULT_BACKGROUND);
 
-  $('#app-version').textContent = 'v' + window.APP_VERSION;   // footer, signed in only
-
   if (getToken()) showShell();
   else showSignIn();
-  UI.showPendingNotice();
 })();
