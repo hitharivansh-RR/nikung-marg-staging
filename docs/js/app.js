@@ -43,8 +43,7 @@
   function handleSessionLost(res) {
     if (res && res.code === 'session_invalid') {
       setToken(null);
-      toast('Your session ended. Please sign in again.');
-      state.passphrase ? showSignIn() : showGate();
+      UI.reloadWithNotice('Your session ended. Please sign in again.');
       return true;
     }
     return false;
@@ -249,6 +248,7 @@
       setToken(res.data.token);
       state.passphrase = null;          // no longer needed in memory
       state.emailForSignIn = email;
+      API.track('app_version', window.APP_VERSION, { portal: 'sadhak' });
       enterNikunj();
     });
   }
@@ -1008,13 +1008,10 @@
   // SIGN OUT and start-up
   // ===================================================================
   $('#logout-btn').addEventListener('click', async () => {
-    API.flush();
+    API.flush(true);
     await API.call('sign_out', { p_token: getToken() });
     setToken(null);
-    state.home = null;
-    state.recent = [];
-    closeDrawer();
-    showGate();
+    location.reload();               // fresh page: the gate, newest version
   });
 
   // Returning with a live session (for example after switching apps):
@@ -1040,4 +1037,5 @@
 
   if (getToken()) fetchDefault().then(resume);
   else showGate();
+  UI.showPendingNotice();
 })();

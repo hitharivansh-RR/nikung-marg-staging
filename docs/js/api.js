@@ -19,6 +19,11 @@
         body: JSON.stringify(params || {})
       });
       if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        if (body.code === '42501') {   // the database is closed for a release (close_site.sql)
+          return { ok: false, code: 'site_closed',
+                   message: "Website is down for a short update. We'll be back shortly.", data: {} };
+        }
         return { ok: false, code: 'http_' + res.status,
                  message: 'Something went wrong on the server. Please try again.', data: {} };
       }
