@@ -54,7 +54,7 @@
   let backFn = null;
   function showChrome(signedIn, back) {
     $('#topbar').classList.remove('hidden');
-    ['#logout-btn', '#bg-btn', '#view-btn', '#app-version'].forEach((id) => $(id).classList.toggle('hidden', !signedIn));
+    ['#logout-btn', '#bg-btn', '#view-btn'].forEach((id) => $(id).classList.toggle('hidden', !signedIn));
     backFn = back || null;
     $('#back-btn').classList.toggle('hidden', !backFn);
     $('#brand').classList.toggle('hidden', !!backFn);
@@ -1034,7 +1034,7 @@
       if (id && THEME.get(id)) window.APP_CONFIG.DEFAULT_BACKGROUND = id;
     }).catch(() => {});
   }
-  $('#app-version').textContent = 'v' + window.APP_VERSION;   // footer, signed in only
+
   if (getToken()) fetchDefault().then(resume);
   else showGate();
   UI.showPendingNotice();
